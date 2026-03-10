@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RFP System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <div class="nav-title">RFP Management System</div>
+
+  <% if (user) { %>
+  <div class="nav-right">
+    Welcome, <%= user.name %>
+    <a href="/auth/logout">Logout</a>
+  </div>
+  <% } %>
+</div>
+
+<div class="container">

@@ -1,0 +1,124 @@
+<%- include('../partials/header', { user: user }) %>
+
+<div class="admin-layout admin-modern-shell">
+
+  <aside class="sidebar admin-modern-sidebar">
+    <div class="sidebar-brand admin-modern-brand">
+      <h2>Velocity</h2>
+      <p>Admin Panel</p>
+    </div>
+
+    <nav class="sidebar-nav admin-modern-nav">
+      <a href="/admin/dashboard">Dashboard</a>
+      <a href="/admin/vendors">Vendor Management</a>
+      <a href="/admin/categories">Categories</a>
+      <a href="/admin/rfps" class="active">RFP Management</a>
+      <a href="/admin/reports">Reports</a>
+    </nav>
+  </aside>
+
+  <section class="admin-content admin-modern-content">
+
+    <!-- Top bar -->
+    <div class="admin-modern-topbar">
+      <div></div>
+      <div class="admin-modern-topbar-right">
+        <span>Welcome <%= user?.name || "Admin" %></span>
+        <a href="/auth/logout">Logout</a>
+      </div>
+    </div>
+
+    <!-- Page title -->
+    <div class="admin-modern-head">
+      <div class="admin-modern-title">Create RFP</div>
+      <div class="admin-modern-breadcrumb">
+        Admin / RFP / Create
+      </div>
+    </div>
+
+    <!-- Form card -->
+    <div class="admin-modern-section-card">
+
+      <div class="admin-modern-section-label">
+        Selected Category: <strong><%= category.name %></strong>
+      </div>
+
+      <form action="/admin/rfps/create/form" method="POST" class="rfp-form">
+
+        <input type="hidden" name="category_id" value="<%= category.id %>">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Item Name *</label>
+            <input type="text" name="item_name" required>
+          </div>
+
+          <div class="form-group">
+            <label>Item Description *</label>
+            <input type="text" name="item_description" required>
+          </div>
+
+          <div class="form-group">
+            <label>Quantity *</label>
+            <input type="number" name="quantity" min="1" required>
+          </div>
+
+          <div class="form-group">
+            <label>Last Date *</label>
+            <input type="date" name="last_date" required>
+          </div>
+
+          <div class="form-group">
+            <label>Minimum Price *</label>
+            <input type="number" name="min_amount" required>
+          </div>
+
+          <div class="form-group">
+            <label>Maximum Price *</label>
+            <input type="number" name="max_amount" required>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Vendors *</label>
+
+            <select name="vendor_ids" multiple size="6" required>
+
+              <% if (vendors && vendors.length > 0) { %>
+
+                <% vendors.forEach(vendor => { %>
+
+                  <option value="<%= vendor.id %>">
+                    <%= vendor.first_name %> <%= vendor.last_name || "" %> - <%= vendor.email %>
+                  </option>
+
+                <% }) %>
+
+              <% } else { %>
+
+                <option disabled>No vendors found</option>
+
+              <% } %>
+
+            </select>
+
+            <small>Only vendors of selected category are shown.</small>
+
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <a href="/admin/rfps/create" class="btn-small blue">Back</a>
+          <button type="submit" class="card-btn">Create RFP</button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </section>
+
+</div>
+
+<%- include('../partials/footer') %>

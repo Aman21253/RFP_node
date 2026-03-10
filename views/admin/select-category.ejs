@@ -1,0 +1,48 @@
+<%- include('../partials/header', { user: user }) %>
+
+<div class="admin-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <h2>RFP System</h2>
+      <p>Admin Panel</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="/admin/dashboard">Dashboard</a>
+      <a href="/admin/vendors">Vendor Management</a>
+      <a href="/admin/categories">Categories</a>
+      <a href="/admin/rfps" class="active">RFP Management</a>
+      <a href="/admin/reports">Reports</a>
+    </nav>
+  </aside>
+
+  <section class="admin-content">
+    <div class="dashboard-header">
+      <h1>RFP Select Category</h1>
+      <p>Select category before creating RFP</p>
+    </div>
+
+    <div class="form-card">
+      <form action="/admin/rfps/create" method="POST" class="rfp-form">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Categories *</label>
+            <select name="category_id" required>
+              <option value="">Select category</option>
+              <% categories.forEach(category => { %>
+                <option value="<%= category.id %>"><%= category.name %></option>
+              <% }) %>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a href="/admin/rfps" class="btn-small blue">Cancel</a>
+          <button type="submit" class="card-btn">Submit</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>

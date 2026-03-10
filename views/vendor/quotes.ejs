@@ -1,0 +1,56 @@
+<%- include('../partials/header', { user: user }) %>
+
+<div class="admin-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <h2>RFP System</h2>
+      <p>Vendor Panel</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="/vendor/dashboard">Dashboard</a>
+      <a href="/vendor/rfps">Assigned RFPs</a>
+      <a href="/vendor/quotes" class="active">My Quotes</a>
+    </nav>
+  </aside>
+
+  <section class="admin-content">
+    <div class="dashboard-header">
+      <h1>My Quotes</h1>
+      <p>Track all submitted quotes</p>
+    </div>
+
+    <div class="table-card">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Quote No.</th>
+            <th>RFP Title</th>
+            <th>Amount</th>
+            <th>Remarks</th>
+            <th>Submitted At</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (quotes && quotes.length > 0) { %>
+            <% quotes.forEach((quote) => { %>
+              <tr>
+                <td><%= quote.id %></td>
+                <td><%= quote.rfp_title %></td>
+                <td><%= quote.amount %></td>
+                <td><%= quote.remarks || "-" %></td>
+                <td><%= quote.created_at || "-" %></td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="5" style="text-align:center;">No quotes submitted yet</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>

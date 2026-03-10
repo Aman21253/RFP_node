@@ -1,0 +1,36 @@
+<%- include('../partials/header', { user: user }) %>
+
+<div class="admin-layout vendor-layout-shell">
+  <aside class="sidebar vendor-sidebar">
+    <div class="sidebar-brand vendor-sidebar-brand">
+      <h2>Velocity</h2>
+      <p>Vendor Panel</p>
+    </div>
+
+    <nav class="sidebar-nav vendor-sidebar-nav">
+      <a href="/vendor/dashboard" class="active">Dashboard</a>
+      <a href="/vendor/rfps">RFP For Quotes</a>
+    </nav>
+  </aside>
+
+  <section class="admin-content vendor-admin-content">
+    <div class="vendor-topbar">
+      <div></div>
+      <div class="vendor-topbar-right">
+        <span>Welcome <%= vendor?.first_name || user?.name || 'Vendor' %></span>
+        <a href="/auth/logout">Logout</a>
+      </div>
+    </div>
+
+    <div class="vendor-page-head">
+      <div class="vendor-page-title">Dashboard</div>
+      <div class="vendor-breadcrumb">Home</div>
+    </div>
+
+    <div class="vendor-welcome-card">
+      <p>Welcome to RFP System.</p>
+    </div>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>

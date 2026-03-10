@@ -1,0 +1,39 @@
+<%- include('../partials/header', { user: null }) %>
+
+<div class="login-page-wrap">
+  <div class="login-shell">
+    <div class="login-banner-box">
+      <h1>Welcome to RFP System!</h1>
+      <p>Sign in to continue</p>
+    </div>
+
+    <div class="login-form-box">
+      <% if (error) { %>
+        <div class="error"><%= error %></div>
+      <% } %>
+
+      <form method="POST" action="/auth/login" class="custom-login-form">
+        <div class="custom-login-field">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="Enter Email" required>
+        </div>
+
+        <div class="custom-login-field">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Enter password" required>
+        </div>
+
+        <button type="submit" class="custom-login-btn">Log In</button>
+      </form>
+
+      <div class="login-link-group">
+        <a href="/auth/vendor-register" class="login-link-item">🔒 Register as Vendor</a>
+        <a href="#" class="login-link-item">🔒 Forgot your password?</a>
+      </div>
+    </div>
+
+    <div class="login-bottom-copy">© Copyright ❤️ RFP System</div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

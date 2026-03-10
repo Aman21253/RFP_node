@@ -1,0 +1,80 @@
+<%- include('../partials/header', { user: user }) %>
+
+<div class="admin-layout vendor-layout-shell">
+  <aside class="sidebar vendor-sidebar">
+    <div class="sidebar-brand vendor-sidebar-brand">
+      <h2>Velocity</h2>
+      <p>Vendor Panel</p>
+    </div>
+
+    <nav class="sidebar-nav vendor-sidebar-nav">
+      <a href="/vendor/dashboard">Dashboard</a>
+      <a href="/vendor/rfps" class="active">RFP For Quotes</a>
+    </nav>
+  </aside>
+
+  <section class="admin-content vendor-admin-content">
+
+    <div class="vendor-topbar">
+      <div></div>
+      <div class="vendor-topbar-right">
+        <span>Welcome <%= user?.name || 'Vendor' %></span>
+        <a href="/auth/logout">Logout</a>
+      </div>
+    </div>
+
+    <div class="vendor-page-head">
+      <div class="vendor-page-title">RFP Create</div>
+      <div class="vendor-breadcrumb">Home &nbsp;/&nbsp; RFP &nbsp;/&nbsp; Quotes Create</div>
+    </div>
+
+    <div class="vendor-section-card">
+
+      <% if (error) { %>
+        <div class="error"><%= error %></div>
+      <% } %>
+
+      <form action="/vendor/rfp/<%= rfp.id %>/apply" method="POST" class="rfp-form">
+
+        <div class="form-grid">
+
+          <div class="form-group full-width">
+            <label>RFP Title</label>
+            <input type="text" value="<%= rfp.title %>" disabled>
+          </div>
+
+          <div class="form-group">
+            <label>Vendor Price *</label>
+            <input type="number" name="amount" placeholder="Enter Vendor Price" required>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Item Description *</label>
+            <textarea name="remarks" rows="4" placeholder="Enter Item Description"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Quantity *</label>
+            <input type="number" name="quantity" placeholder="Enter Quantity">
+          </div>
+
+          <div class="form-group">
+            <label>Total Cost *</label>
+            <input type="number" name="total_cost" placeholder="Enter Total Cost">
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="card-btn">Submit</button>
+          <a href="/vendor/rfps" class="btn-small red">Cancel</a>
+        </div>
+
+      </form>
+
+    </div>
+
+  </section>
+</div>
+
+<%- include('../partials/footer') %>

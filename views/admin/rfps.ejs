@@ -1,0 +1,125 @@
+<%- include('../partials/header', { user: user }) %>
+
+<div class="admin-layout admin-modern-shell">
+
+  <aside class="sidebar admin-modern-sidebar">
+    <div class="sidebar-brand admin-modern-brand">
+      <h2>Velocity</h2>
+      <p>Admin Panel</p>
+    </div>
+
+    <nav class="sidebar-nav admin-modern-nav">
+      <a href="/admin/dashboard">Dashboard</a>
+      <a href="/admin/vendors">Vendor Management</a>
+      <a href="/admin/categories">Categories</a>
+      <a href="/admin/rfps" class="active">RFP Management</a>
+      <a href="/admin/reports">Reports</a>
+    </nav>
+  </aside>
+
+  <section class="admin-content admin-modern-content">
+
+    <!-- Top bar -->
+    <div class="admin-modern-topbar">
+      <div></div>
+      <div class="admin-modern-topbar-right">
+        <span>Welcome <%= user?.name || "Admin" %></span>
+        <a href="/auth/logout">Logout</a>
+      </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="admin-modern-head">
+      <div class="admin-modern-title">RFP Management</div>
+      <div class="admin-modern-breadcrumb">
+        Admin / RFP
+      </div>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="admin-modern-section-card">
+
+      <div class="rfp-header">
+
+        <div>
+          <h3>All RFP Records</h3>
+          <p style="color:#64748b;">Manage and monitor all RFPs</p>
+        </div>
+
+        <a href="/admin/rfps/create" class="add-rfp-btn">
+          + Create RFP
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- Table -->
+    <div class="admin-modern-section-card">
+
+      <table class="admin-table">
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Last Date</th>
+            <th>Min Price</th>
+            <th>Max Price</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <% if (rfps && rfps.length > 0) { %>
+
+            <% rfps.forEach(rfp => { %>
+
+              <tr>
+                <td><%= rfp.id %></td>
+
+                <td>
+                  <strong><%= rfp.title %></strong>
+                </td>
+
+                <td><%= rfp.category_name || '-' %></td>
+
+                <td><%= rfp.last_date || '-' %></td>
+
+                <td>₹ <%= rfp.min_amount || '-' %></td>
+
+                <td>₹ <%= rfp.max_amount || '-' %></td>
+
+                <td>
+                  <span class="status-badge <%= rfp.status.toLowerCase() %>">
+                    <%= rfp.status %>
+                  </span>
+                </td>
+
+              </tr>
+
+            <% }) %>
+
+          <% } else { %>
+
+            <tr>
+              <td colspan="7" style="text-align:center;padding:30px;">
+                No RFPs created yet
+              </td>
+            </tr>
+
+          <% } %>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+</div>
+
+<%- include('../partials/footer') %>

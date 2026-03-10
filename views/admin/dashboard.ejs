@@ -1,0 +1,61 @@
+<%- include('../partials/header', { user: user }) %>
+
+<div class="admin-layout admin-modern-shell">
+  <aside class="sidebar admin-modern-sidebar">
+    <div class="sidebar-brand admin-modern-brand">
+      <h2>Velocity</h2>
+      <p>Admin Panel</p>
+    </div>
+
+    <nav class="sidebar-nav admin-modern-nav">
+      <a href="/admin/dashboard" class="active">Dashboard</a>
+      <a href="/admin/vendors">Vendor Management</a>
+      <a href="/admin/categories">Categories</a>
+      <a href="/admin/rfps">RFP Management</a>
+      <a href="/admin/reports">Reports</a>
+    </nav>
+  </aside>
+
+  <section class="admin-content admin-modern-content">
+    <div class="admin-modern-topbar">
+      <div></div>
+      <div class="admin-modern-topbar-right">
+        <span>Welcome <%= user?.name || 'Admin' %></span>
+        <a href="/auth/logout">Logout</a>
+      </div>
+    </div>
+
+    <div class="admin-modern-head">
+      <div class="admin-modern-title">Dashboard</div>
+      <div class="admin-modern-breadcrumb">Home</div>
+    </div>
+
+    <div class="admin-modern-section-card">
+      <div class="admin-modern-section-label">Overview</div>
+
+      <div class="admin-modern-stats-grid">
+        <div class="admin-modern-stat-card">
+          <div class="admin-modern-stat-value"><%= stats.totalVendors %></div>
+          <div class="admin-modern-stat-label">Total Vendors</div>
+        </div>
+
+        <div class="admin-modern-stat-card">
+          <div class="admin-modern-stat-value"><%= stats.pendingVendors %></div>
+          <div class="admin-modern-stat-label">Pending Vendors</div>
+        </div>
+
+        <div class="admin-modern-stat-card">
+          <div class="admin-modern-stat-value"><%= stats.totalCategories %></div>
+          <div class="admin-modern-stat-label">Total Categories</div>
+        </div>
+
+        <div class="admin-modern-stat-card">
+          <div class="admin-modern-stat-value"><%= stats.totalRfps %></div>
+          <div class="admin-modern-stat-label">Active RFPs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>

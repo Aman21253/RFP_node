@@ -1,0 +1,76 @@
+<%- include('../partials/header', { user: user }) %>
+
+<div class="admin-layout admin-modern-shell">
+
+  <aside class="sidebar admin-modern-sidebar">
+    <div class="sidebar-brand admin-modern-brand">
+      <h2>Velocity</h2>
+      <p>Admin Panel</p>
+    </div>
+
+    <nav class="sidebar-nav admin-modern-nav">
+      <a href="/admin/dashboard">Dashboard</a>
+      <a href="/admin/vendors">Vendor Management</a>
+      <a href="/admin/categories">Categories</a>
+      <a href="/admin/rfps">RFP Management</a>
+      <a href="/admin/reports" class="active">Reports</a>
+    </nav>
+  </aside>
+
+  <section class="admin-content admin-modern-content">
+
+    <!-- Topbar -->
+    <div class="admin-modern-topbar">
+      <div></div>
+      <div class="admin-modern-topbar-right">
+        <span>Welcome <%= user?.name || "Admin" %></span>
+        <a href="/auth/logout">Logout</a>
+      </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="admin-modern-head">
+      <div class="admin-modern-title">Reports</div>
+      <div class="admin-modern-breadcrumb">
+        Admin / Reports
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="admin-modern-section-card">
+
+      <div class="admin-modern-section-label">
+        System Overview
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <h3><%= reportData?.totalVendors || 0 %></h3>
+          <p>Total Vendors</p>
+        </div>
+
+        <div class="stat-card">
+          <h3><%= reportData?.approvedVendors || 0 %></h3>
+          <p>Approved Vendors</p>
+        </div>
+
+        <div class="stat-card">
+          <h3><%= reportData?.totalCategories || 0 %></h3>
+          <p>Total Categories</p>
+        </div>
+
+        <div class="stat-card">
+          <h3><%= reportData?.totalRfps || 0 %></h3>
+          <p>Total RFPs</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+<%- include('../partials/footer') %>

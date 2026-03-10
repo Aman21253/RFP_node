@@ -1,0 +1,96 @@
+<%- include('../partials/header', { user: null }) %>
+
+<div class="register-page">
+  <div class="register-shell">
+    <div class="register-banner">
+      <h1>Welcome to RFP System!</h1>
+      <p>Register as Vendor</p>
+    </div>
+
+    <div class="register-card">
+      <% if (error) { %>
+        <div class="error"><%= error %></div>
+      <% } %>
+
+      <% if (success) { %>
+        <div class="success"><%= success %></div>
+      <% } %>
+
+      <form method="POST" action="/auth/vendor-register" class="register-form-grid">
+        <div class="register-field">
+          <label>First name<span>*</span></label>
+          <input type="text" name="first_name" placeholder="Enter Firstname" required>
+        </div>
+
+        <div class="register-field">
+          <label>Last Name<span>*</span></label>
+          <input type="text" name="last_name" placeholder="Enter Lastname" required>
+        </div>
+
+        <div class="register-field register-field-full">
+          <label>Email<span>*</span></label>
+          <input type="email" name="email" placeholder="Enter Email" required>
+        </div>
+
+        <div class="register-field">
+          <label>Password<span>*</span></label>
+          <input type="password" name="password" placeholder="Enter Password" required>
+        </div>
+
+        <div class="register-field">
+          <label>Confirm Password<span>*</span></label>
+          <input type="password" name="confirm_password" placeholder="Enter Confirm Password" required>
+        </div>
+
+        <div class="register-field">
+          <label>Revenue (Last 3 Years in Lacks)<span>*</span></label>
+          <input type="number" name="revenue" placeholder="Enter Revenue" min="0">
+        </div>
+
+        <div class="register-field">
+          <label>No of Employees<span>*</span></label>
+          <input type="number" name="employees" placeholder="No of Employees" min="0">
+        </div>
+
+        <div class="register-field">
+          <label>GST No<span>*</span></label>
+          <input type="text" name="gst_no" placeholder="Enter GST No">
+        </div>
+
+        <div class="register-field">
+          <label>PAN No<span>*</span></label>
+          <input type="text" name="pan_no" placeholder="Enter PAN No">
+        </div>
+
+        <div class="register-field">
+          <label>Phone No<span>*</span></label>
+          <input type="text" name="phone" placeholder="Enter Phone No" required>
+        </div>
+
+        <div class="register-field">
+          <label>Categories<span>*</span></label>
+          <select name="category_id" size="5" required>
+            <% if (categories && categories.length > 0) { %>
+              <% categories.forEach(category => { %>
+                <option value="<%= category.id %>"><%= category.name %></option>
+              <% }) %>
+            <% } else { %>
+              <option value="">No categories found</option>
+            <% } %>
+          </select>
+        </div>
+
+        <div class="register-actions register-field-full">
+          <button type="submit" class="register-btn">Register</button>
+        </div>
+      </form>
+
+      <p class="register-login-text">
+        Already registered?
+        <a href="/auth/login">Login</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,112 @@
+<%- include('../partials/header', { user: user }) %>
+
+<div class="admin-layout admin-modern-shell">
+
+  <aside class="sidebar admin-modern-sidebar">
+    <div class="sidebar-brand admin-modern-brand">
+      <h2>Velocity</h2>
+      <p>Admin Panel</p>
+    </div>
+
+    <nav class="sidebar-nav admin-modern-nav">
+      <a href="/admin/dashboard">Dashboard</a>
+      <a href="/admin/vendors">Vendor Management</a>
+      <a href="/admin/categories" class="active">Categories</a>
+      <a href="/admin/rfps">RFP Management</a>
+      <a href="/admin/reports">Reports</a>
+    </nav>
+  </aside>
+
+  <section class="admin-content admin-modern-content">
+
+    <!-- Top bar -->
+    <div class="admin-modern-topbar">
+      <div></div>
+      <div class="admin-modern-topbar-right">
+        <span>Welcome <%= user?.name || "Admin" %></span>
+        <a href="/auth/logout">Logout</a>
+      </div>
+    </div>
+
+    <!-- Page header -->
+    <div class="admin-modern-head">
+      <div class="admin-modern-title">Categories</div>
+      <div class="admin-modern-breadcrumb">Admin / Categories</div>
+    </div>
+
+    <!-- Add category card -->
+    <div class="admin-modern-section-card">
+
+      <div class="admin-modern-section-label">Create Category</div>
+
+      <form action="/admin/categories/add" method="POST" class="inline-form">
+        <input
+          type="text"
+          name="name"
+          placeholder="Enter category name"
+          required
+        />
+        <button type="submit" class="card-btn">Add Category</button>
+      </form>
+
+    </div>
+
+    <!-- Category table -->
+    <div class="admin-modern-section-card">
+
+      <div class="admin-modern-section-label">Category List</div>
+
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Status</th>
+            <th width="140">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <% if (categories && categories.length > 0) { %>
+
+            <% categories.forEach(category => { %>
+
+              <tr>
+                <td><%= category.id %></td>
+
+                <td><%= category.name %></td>
+
+                <td>
+                  <span class="status-badge <%= category.status.toLowerCase() %>">
+                    <%= category.status %>
+                  </span>
+                </td>
+
+                <td>
+                  <form action="/admin/categories/<%= category.id %>/toggle" method="POST">
+                    <button class="btn-small blue">Toggle</button>
+                  </form>
+                </td>
+              </tr>
+
+            <% }) %>
+
+          <% } else { %>
+
+            <tr>
+              <td colspan="4" style="text-align:center">
+                No categories found
+              </td>
+            </tr>
+
+          <% } %>
+
+        </tbody>
+
+      </table>
+    </div>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>

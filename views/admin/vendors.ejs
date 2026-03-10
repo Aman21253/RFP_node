@@ -1,0 +1,83 @@
+<%- include('../partials/header', { user: user }) %>
+
+<div class="admin-layout admin-modern-shell">
+  <aside class="sidebar admin-modern-sidebar">
+    <div class="sidebar-brand admin-modern-brand">
+      <h2>Velocity</h2>
+      <p>Admin Panel</p>
+    </div>
+
+    <nav class="sidebar-nav admin-modern-nav">
+      <a href="/admin/dashboard">Dashboard</a>
+      <a href="/admin/vendors" class="active">Vendor Management</a>
+      <a href="/admin/categories">Categories</a>
+      <a href="/admin/rfps">RFP Management</a>
+      <a href="/admin/reports">Reports</a>
+    </nav>
+  </aside>
+
+  <section class="admin-content admin-modern-content">
+    <div class="admin-modern-topbar">
+      <div></div>
+      <div class="admin-modern-topbar-right">
+        <span>Welcome <%= user?.name || 'Admin' %></span>
+        <a href="/auth/logout">Logout</a>
+      </div>
+    </div>
+
+    <div class="admin-modern-head">
+      <div class="admin-modern-title">Vendor Management</div>
+      <div class="admin-modern-breadcrumb">Home / Vendor Management</div>
+    </div>
+
+    <div class="admin-modern-section-card">
+      <div class="admin-modern-section-label">Vendors</div>
+
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (vendors && vendors.length > 0) { %>
+            <% vendors.forEach((vendor) => { %>
+              <tr>
+                <td><%= vendor.id %></td>
+                <td><%= vendor.first_name %> <%= vendor.last_name || "" %></td>
+                <td><%= vendor.email %></td>
+                <td><%= vendor.phone %></td>
+                <td>
+                  <span class="status-badge <%= vendor.status.toLowerCase() %>">
+                    <%= vendor.status %>
+                  </span>
+                </td>
+                <td class="action-cell">
+                  <form action="/admin/vendors/<%= vendor.id %>/toggle" method="POST">
+                    <button
+                      type="submit"
+                      class="btn-small <%= vendor.status === 'APPROVED' ? 'red' : 'green' %>"
+                    >
+                      <%= vendor.status === 'APPROVED' ? 'Reject' : 'Approve' %>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="6" style="text-align:center;">No vendors found</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>

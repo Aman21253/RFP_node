@@ -1,0 +1,81 @@
+<%- include('../partials/header', { user: user }) %>
+
+<div class="admin-layout vendor-layout-shell">
+  <aside class="sidebar vendor-sidebar">
+    <div class="sidebar-brand vendor-sidebar-brand">
+      <h2>Velocity</h2>
+      <p>Vendor Panel</p>
+    </div>
+
+    <nav class="sidebar-nav vendor-sidebar-nav">
+      <a href="/vendor/dashboard">Dashboard</a>
+      <a href="/vendor/rfps" class="active">RFP For Quotes</a>
+    </nav>
+  </aside>
+
+  <section class="admin-content vendor-admin-content">
+    <div class="vendor-topbar">
+      <div></div>
+      <div class="vendor-topbar-right">
+        <span>Welcome <%= user?.name || 'Vendor' %></span>
+        <a href="/auth/logout">Logout</a>
+      </div>
+    </div>
+
+    <div class="vendor-page-head">
+      <div class="vendor-page-title">RFP List</div>
+      <div class="vendor-breadcrumb">Home &nbsp;/&nbsp; RFP List</div>
+    </div>
+
+    <div class="vendor-section-card">
+      <div class="vendor-section-label">RFP</div>
+
+      <div class="vendor-table-wrap">
+        <table class="admin-table vendor-rfp-table">
+          <thead>
+            <tr>
+              <th>RFP No.</th>
+              <th>RFP Title</th>
+              <th>RFP Last Date</th>
+              <th>Min Amount</th>
+              <th>Max Amount</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (rfps && rfps.length > 0) { %>
+              <% rfps.forEach((rfp) => { %>
+                <tr>
+                  <td><%= rfp.id %></td>
+                  <td><%= rfp.title %></td>
+                  <td><%= rfp.last_date || '-' %></td>
+                  <td><%= rfp.min_amount || '-' %></td>
+                  <td><%= rfp.max_amount || '-' %></td>
+                  <td>
+                    <span class="status-badge <%= (rfp.status || '').toLowerCase() %>">
+                      <%= rfp.status %>
+                    </span>
+                  </td>
+                  <td>
+                    <% if (rfp.quote_id) { %>
+                      <span class="vendor-applied-text">Applied</span>
+                    <% } else { %>
+                      <a href="/vendor/rfp/<%= rfp.id %>/apply" class="vendor-apply-link">Apply</a>
+                    <% } %>
+                  </td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr>
+                <td colspan="7" class="vendor-empty-row">No assigned RFPs found</td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>
